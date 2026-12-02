@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://*.workers.dev; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Studio – Zap Studio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="36" height="36">Zap <b>Studio</b></a>
+    <nav aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#faq">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Not connected -->
+  <section id="connect" class="connect hide">
+    <div class="panel">
+      <img src="assets/img/icon-512.png" alt="Zap Studio" width="88" height="88" class="connect-logo">
+      <h1>Connect your TikTok account</h1>
+      <p class="lead">Sign in with TikTok to post your clips from Zap Studio.</p>
+      <ul>
+        <li>We show your nickname and profile picture so you know where the video goes.</li>
+        <li>We upload only the video you choose, only when you press the button.</li>
+        <li>Your sign-in stays in this browser tab. Disconnect at any time.</li>
+      </ul>
+      <button id="loginBtn" class="btn btn-primary" type="button">Continue with TikTok</button>
+      <p class="fine connect-legal">By continuing you accept our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      <p id="loginErr" class="note err hide" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Connected -->
+  <div id="app" class="studio hide">
+    <div class="studio-head">
+      <h1>Post to TikTok</h1>
+      <div class="acct">
+        <img id="avatar" src="data:," alt="">
+        <div class="who"><small>Posting to</small><span id="nick">…</span></div>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Disconnect</button>
+      </div>
+    </div>
+
+    <p id="cannotPost" class="note err hide" role="alert"></p>
+
+    <div class="s-grid">
+      <aside class="preview" aria-label="Video preview">
+        <div id="ph" class="ph">Your video preview will appear here.</div>
+        <p id="vmeta" class="meta"></p>
+      </aside>
+
+      <form id="form" class="form" novalidate>
+        <div class="block">
+          <h2>1. Video</h2>
+          <label class="lbl" for="file">Choose a video file</label>
+          <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm">
+          <p class="hint">MP4, MOV or WebM, up to 64 MB. Vertical 9:16 works best. <span id="maxDur"></span></p>
+          <p id="fileErr" class="note err hide" role="alert"></p>
+        </div>
+
+        <div class="block">
+          <h2>2. Where to send it</h2>
+          <div class="mode" role="radiogroup" aria-label="Where to send the video">
+            <label><input type="radio" name="mode" value="direct" checked>Post to my profile<small>Publish now with the settings below.</small></label>
+            <label><input type="radio" name="mode" value="inbox">Send to my TikTok inbox<small>Save as a draft and finish it in the TikTok app.</small></label>
+          </div>
+          <p id="inboxNote" class="note hide">TikTok will notify you in the app. Open the notification to edit the draft, add the caption and post it yourself.</p>
+        </div>
+
+        <div id="directBlocks">
+          <div class="block">
+            <h2>3. Post details</h2>
+            <label class="lbl" for="title">Caption <span class="counter"><span id="count">0</span> / 2200</span></label>
+            <textarea id="title" maxlength="2200" placeholder="Describe your clip, add #hashtags and @mentions"></textarea>
+
+            <label class="lbl lbl-gap" for="privacy">Who can view this video</label>
+            <select id="privacy" required>
+              <option value="" disabled selected>Select who can view this video</option>
+            </select>
+            <p id="privHint" class="hint hide"></p>
+
+            <p class="lbl lbl-gap">Allow users to</p>
+            <div class="checks">
+              <label class="ck" id="ckComment"><input type="checkbox" id="allowComment">Comment</label>
+              <label class="ck" id="ckDuet"><input type="checkbox" id="allowDuet">Duet</label>
+              <label class="ck" id="ckStitch"><input type="checkbox" id="allowStitch">Stitch</label>
+            </div>
+            <p id="interHint" class="hint hide">Greyed-out options are turned off in your TikTok privacy settings.</p>
+          </div>
+
+          <div class="block">
+            <h2>4. Content disclosure</h2>
+            <label class="switch" for="cc">
+              <span><strong>Disclose video content</strong><br><span class="hint">Turn on to disclose that this video promotes goods or services in exchange for something of value. Your video could promote yourself, a third party, or both.</span></span>
+              <input type="checkbox" id="cc" role="switch">
+            </label>
+            <div id="ccOpts" class="cc-opts">
+              <div class="checks">
+                <label class="ck"><input type="checkbox" id="yourBrand"><span><strong>Your brand</strong><br><span class="hint">You are promoting yourself or your own business.</span></span></label>
+                <label class="ck" id="ckBranded"><input type="checkbox" id="branded"><span><strong>Branded content</strong><br><span class="hint">You are promoting another brand or a third party.</span></span></label>
+              </div>
+              <p id="ccLabel" class="note hide"></p>
+              <p id="ccNeed" class="note warn hide">You need to indicate if your content promotes yourself, a third party, or both.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block publish">
+          <p id="decl" class="decl"></p>
+          <span id="pubWrap" class="pub-wrap"><button id="publishBtn" class="btn btn-primary" type="submit" disabled>Post</button></span>
+          <p id="why" class="hint"></p>
+          <p class="hint">After you post, TikTok processes the video. It can take a few minutes before it appears on your profile.</p>
+        </div>
+
+        <div id="status" class="block status" aria-live="polite">
+          <h2>Status</h2>
+          <ol>
+            <li id="st1">Preparing the upload with TikTok</li>
+            <li id="st2">Uploading your video</li>
+            <li id="st3">TikTok is processing the video</li>
+            <li id="st4">Done</li>
+          </ol>
+          <p id="stMsg" class="note hide"></p>
+          <button id="againBtn" class="btn btn-ghost btn-sm hide" type="button">Post another video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <p id="setupNote" class="studio note warn hide"></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="36" height="36">Zap <b>Studio</b></a>
+    <div class="legal-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:lezapdevicecity@gmail.com">Contact</a>
+    </div>
+    <p class="disclaimer">© 2026 Zap Studio, operated by Léopold Becuwe (France). TikTok is a trademark of ByteDance Ltd. Zap Studio is an independent service and is not affiliated with, sponsored or endorsed by TikTok.</p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

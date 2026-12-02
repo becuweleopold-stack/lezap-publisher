@@ -1,11 +1,31 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorisation TikTok</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>Autorisation TikTok</h1>
-<p id="msg">Lecture du code…</p>
-<p><code id="code"></code></p>
-<script>
-const p = new URLSearchParams(location.search);
-const code = p.get('code'), err = p.get('error');
-document.getElementById('msg').textContent = code ? "C'est autorisé. Copie ce code et colle-le à Claude :" : ("Pas de code reçu" + (err ? " (" + err + ")" : "") + ".");
-if (code) document.getElementById('code').textContent = code;
-</script>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.workers.dev; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Connecting… – Zap Studio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="36" height="36">Zap <b>Studio</b></a>
+    <nav aria-label="Main"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  </div>
+</header>
+<main class="connect">
+  <div class="panel">
+    <h1 id="title">Connecting your TikTok account…</h1>
+    <p id="msg" class="lead">One moment.</p>
+    <p><code id="code" class="hide"></code></p>
+    <a id="back" class="btn btn-primary hide" href="studio.html">Back to the Studio</a>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="callback.js"></script>
+</body>
+</html>

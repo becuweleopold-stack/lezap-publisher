@@ -1,23 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy – Le Zap Publisher</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>Privacy Policy</h1><p>Last updated: November 20, 2026</p>
-<p>Le Zap Publisher ("the app") is a personal publishing tool. It is used only by its owner, Léopold Becuwe, to upload the owner's own short videos to the owner's own accounts: the TikTok accounts @lezapdevicecity and @thewantedtape, and the YouTube channels "Le Zap de Vice City" and "The Wanted Tape". It is not offered to the public and has no other users.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'none'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy Policy – Zap Studio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="36" height="36">Zap <b>Studio</b></a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="terms.html">Terms of Service</a>
+      <a class="btn btn-primary btn-sm" href="studio.html">Open the Studio</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: December 2, 2026</p>
 
-<h2>TikTok</h2>
-<h3>Data we access</h3>
-<p>When the owner logs in with TikTok, the app receives the access token and basic profile information (display name, avatar, open ID) of the owner's own account, through the scopes <code>user.info.basic</code>, <code>video.upload</code> and <code>video.publish</code>.</p>
-<h3>How we use it</h3>
-<p>Only to upload and publish the owner's videos to the owner's account. The token is stored on the owner's own computer only. It is never sold, shared or sent to third parties.</p>
-<h3>Deletion</h3>
-<p>The owner can revoke access at any time in TikTok settings (Security → Manage app permissions). Stored tokens are then deleted.</p>
+<p>This policy explains what data Zap Studio (“Zap Studio”, “we”) uses when you use the website <strong>becuweleopold-stack.github.io/lezap-publisher</strong> and the Zap Studio web app (“the Studio”), why, and what your rights are. Zap Studio is operated by Léopold Becuwe, an independent creator based in France, who is the data controller. Contact: <a href="mailto:lezapdevicecity@gmail.com">lezapdevicecity@gmail.com</a>.</p>
 
-<h2>YouTube</h2>
-<p>The app uses <strong>YouTube API Services</strong> to upload the owner's videos as YouTube Shorts to the owner's own YouTube channels. By using the app, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<h3>Data we access</h3>
-<p>When the owner signs in with Google (OAuth 2.0), the app receives an access token for the owner's own YouTube channel, through the scopes <code>youtube.upload</code>, <code>youtube.readonly</code> and <code>youtube</code>. With them, the app reads the channel's name and ID, uploads videos, sets their title, description and thumbnail, and can delete a video the owner uploaded with the app.</p>
-<h3>How we use and store it</h3>
-<p>The data is used only to publish the owner's videos to the owner's channel. Tokens and upload receipts (video ID, title, date) are stored only on the owner's own computer. The app does not sell, share or send YouTube data to any third party, does not use cookies or tracking, and does not collect any data about YouTube viewers or other users.</p>
-<h3>Deletion and revocation</h3>
-<p>The owner can revoke the app's access at any time on the <a href="https://security.google.com/settings/security/permissions">Google security settings page</a>. Stored tokens are then deleted from the owner's computer within 7 days, and receipts can be deleted on request.</p>
+<h2>1. Summary</h2>
+<ul>
+<li>We use your TikTok basic profile only to show you which account you are posting to.</li>
+<li>Your video passes through our upload relay to TikTok and is <strong>never stored</strong> by us.</li>
+<li>Your TikTok access token is kept <strong>only in your browser</strong>, for the current tab session.</li>
+<li>We do not use advertising, analytics or tracking cookies, and we never sell or share your data.</li>
+</ul>
 
-<h2>Contact</h2><p>Through the TikTok account <a href="https://www.tiktok.com/@lezapdevicecity">@lezapdevicecity</a>.</p>
-</body></html>
+<h2>2. Data we use and why</h2>
+<h3>TikTok account (Login Kit)</h3>
+<p>When you choose “Continue with TikTok”, TikTok asks you to approve Zap Studio. If you approve, TikTok gives the Studio an access token for your account with these permissions:</p>
+<ul>
+<li><code>user.info.basic</code> — your open ID, display name and profile picture, shown in the Studio so you know which account will receive the video.</li>
+<li><code>video.publish</code> — to post the video you selected directly to your profile, with the caption and settings you chose, only when you press “Post”.</li>
+<li><code>video.upload</code> — to send the video you selected to your TikTok inbox as a draft, only when you press “Send to inbox”.</li>
+</ul>
+<p>The Studio also reads your current posting settings from TikTok (for example the visibility options available to you, whether comments, Duet or Stitch are turned off, and your maximum video length) so it can show you only valid choices.</p>
+
+<h3>Videos and captions</h3>
+<p>The video file and caption you choose are sent to TikTok when you press “Post” or “Send to inbox”. The file is streamed through our upload relay (a Cloudflare Worker) directly to TikTok. We do not save, copy, analyse or keep videos or captions after the upload.</p>
+
+<h3>Technical data</h3>
+<p>Our hosting providers (GitHub Pages for the website, Cloudflare for the upload relay) process technical data such as IP address and browser type to deliver the service and protect it against abuse. The relay keeps short-lived counters by IP address to limit abuse; they are not linked to your TikTok account and expire within one hour.</p>
+
+<h2>3. Where data is stored</h2>
+<ul>
+<li><strong>Access token:</strong> stored in your browser's session storage for the Studio tab. It is deleted when you click “Disconnect” or close the tab. It is never written to our servers or logs.</li>
+<li><strong>Videos and captions:</strong> not stored by us.</li>
+<li><strong>Emails you send us:</strong> kept in our mailbox only as long as needed to answer you.</li>
+</ul>
+
+<h2>4. Sharing</h2>
+<p>We share data only with TikTok, to perform the action you request, and with our technical providers listed above, which act on our behalf. We never sell your data and never use it for advertising.</p>
+
+<h2>5. Legal basis</h2>
+<p>We process data to provide the service you ask for (performance of a contract, Article 6(1)(b) GDPR) and to keep the service secure (legitimate interest, Article 6(1)(f) GDPR).</p>
+
+<h2>6. Your rights and how to disconnect</h2>
+<p>You can disconnect at any time with “Disconnect” in the Studio, which also asks TikTok to revoke the token, or in the TikTok app under Settings and privacy › Security › Manage app permissions. Under the GDPR you have the right to access, correct and delete your data, to object and to restrict processing. Write to <a href="mailto:lezapdevicecity@gmail.com">lezapdevicecity@gmail.com</a>. You can also complain to the French data protection authority (CNIL, cnil.fr).</p>
+
+<h2>7. Children</h2>
+<p>Zap Studio is not intended for people under 18. TikTok's own age rules also apply.</p>
+
+<h2>8. YouTube (Zap Studio desktop, Le Zap team only)</h2>
+<p>A desktop version of Zap Studio, used only by the Le Zap team for its own channels, can also upload videos as YouTube Shorts through <strong>YouTube API Services</strong>. By using this feature you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. With the scopes <code>youtube.upload</code>, <code>youtube.readonly</code> and <code>youtube</code>, it reads the channel name and ID, uploads videos, sets their title, description and thumbnail, and can delete a video uploaded with it. Tokens and upload receipts (video ID, title, date) stay on the team's own computer and are never shared. Access can be revoked on the <a href="https://myaccount.google.com/permissions">Google security settings page</a>; stored tokens are then deleted within 7 days.</p>
+
+<h2>9. Changes</h2>
+<p>We will update the date at the top of this page when this policy changes. Important changes will be shown in the Studio.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="36" height="36">Zap <b>Studio</b></a>
+    <div class="legal-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="studio.html">Studio</a>
+      <a href="mailto:lezapdevicecity@gmail.com">Contact</a>
+    </div>
+    <p class="disclaimer">© 2026 Zap Studio, operated by Léopold Becuwe (France). TikTok is a trademark of ByteDance Ltd. Zap Studio is an independent service and is not affiliated with, sponsored or endorsed by TikTok.</p>
+  </div>
+</footer>
+</body>
+</html>

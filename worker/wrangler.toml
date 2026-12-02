@@ -1,0 +1,12 @@
+name = "zap-studio-api"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+TIKTOK_CLIENT_KEY = "awoa8r2llmc4de4i"
+ALLOWED_ORIGIN = "https://becuweleopold-stack.github.io"
+REDIRECT_URI = "https://becuweleopold-stack.github.io/lezap-publisher/callback.html"
+
+# Secret, set once (never commit it):
+#   npx wrangler secret put TIKTOK_CLIENT_SECRET
