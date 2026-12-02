@@ -82,9 +82,10 @@ function bool(v) { return v === true; }
 
 // Production app, or the "Test Zap" sandbox app used for testing and review demos.
 function creds(env, which) {
+  const t = (v) => (typeof v === "string" ? v.trim() : v); // pasted secrets may carry spaces or newlines
   return which === "sandbox"
-    ? { key: env.TIKTOK_SANDBOX_CLIENT_KEY, secret: env.TIKTOK_SANDBOX_CLIENT_SECRET }
-    : { key: env.TIKTOK_CLIENT_KEY, secret: env.TIKTOK_CLIENT_SECRET };
+    ? { key: t(env.TIKTOK_SANDBOX_CLIENT_KEY), secret: t(env.TIKTOK_SANDBOX_CLIENT_SECRET) }
+    : { key: t(env.TIKTOK_CLIENT_KEY), secret: t(env.TIKTOK_CLIENT_SECRET) };
 }
 
 export default {
