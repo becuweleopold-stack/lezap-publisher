@@ -39,7 +39,7 @@
         }));
         location.replace("studio.html");
       })
-      .catch(function () { fail("We could not finish the connection with TikTok. Please try again."); });
+      .catch(function (e) { fail("We could not finish the connection with TikTok. Please try again." + (e && e.message && e.message !== "token" ? " (" + e.message + ")" : "")); });
     return;
   }
 
