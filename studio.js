@@ -62,11 +62,17 @@
     return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
   }
 
+  function appEnv() {
+    var e = new URLSearchParams(location.search).get("env");
+    if (e === "sandbox" || e === "production") sessionStorage.setItem("zs_env", e);
+    return sessionStorage.getItem("zs_env") === "sandbox" ? "sandbox" : "production";
+  }
+
   function login() {
     var s = randomState();
     sessionStorage.setItem("zs_state", s);
     var q = new URLSearchParams({
-      client_key: ZS.CLIENT_KEY,
+      client_key: appEnv() === "sandbox" ? ZS.SANDBOX_CLIENT_KEY : ZS.CLIENT_KEY,
       scope: ZS.SCOPES,
       response_type: "code",
       redirect_uri: ZS.REDIRECT_URI,
@@ -80,7 +86,7 @@
     sessionStorage.removeItem("zs_session");
     state.session = null;
     if (s && !silent && !LOCAL_PREVIEW) {
-      fetch(ZS.API + "/api/revoke", { method: "POST", headers: { Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" }, body: "{}" }).catch(function () {});
+      fetch(ZS.API + "/api/revoke", { method: "POST", headers: { Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ env: s.env || "production" }) }).catch(function () {});
     }
     showConnect();
   }
@@ -374,6 +380,7 @@
 
   // ---------- boot ----------
   function boot() {
+    appEnv();
     $("loginBtn").addEventListener("click", login);
     $("logoutBtn").addEventListener("click", function () { signOut(false); });
     $("file").addEventListener("change", onFile);
@@ -388,6 +395,11 @@
       $("setupNote").textContent = "The Studio is being set up. Please come back in a few minutes.";
       $("setupNote").classList.remove("hide");
       return;
+    }
+
+    if (appEnv() === "sandbox") {
+      document.title = "Studio (Sandbox) – Zap Studio";
+      document.querySelectorAll("h1").forEach(function (h) { var b = document.createElement("span"); b.className = "env-badge"; b.textContent = "Sandbox"; h.appendChild(b); });
     }
 
     state.session = LOCAL_PREVIEW ? { access_token: "x" } : loadSession();

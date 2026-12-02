@@ -26,7 +26,7 @@
     fetch(window.ZS.API + "/api/token", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: code }),
+      body: JSON.stringify({ code: code, env: sessionStorage.getItem("zs_env") === "sandbox" ? "sandbox" : "production" }),
     })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -34,6 +34,7 @@
         sessionStorage.setItem("zs_session", JSON.stringify({
           access_token: d.access_token,
           open_id: d.open_id,
+          env: sessionStorage.getItem("zs_env") === "sandbox" ? "sandbox" : "production",
           expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000,
         }));
         location.replace("studio.html");

@@ -80,6 +80,13 @@ async function tiktok(path, { token, body, method = "POST", form } = {}) {
 
 function bool(v) { return v === true; }
 
+// Production app, or the "Test Zap" sandbox app used for testing and review demos.
+function creds(env, which) {
+  return which === "sandbox"
+    ? { key: env.TIKTOK_SANDBOX_CLIENT_KEY, secret: env.TIKTOK_SANDBOX_CLIENT_SECRET }
+    : { key: env.TIKTOK_CLIENT_KEY, secret: env.TIKTOK_CLIENT_SECRET };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -98,12 +105,14 @@ export default {
       // --- OAuth: exchange the authorization code (secret stays here) ---
       if (url.pathname === "/api/token" && req.method === "POST") {
         if (limited(ip, "token", 10, 60 * 60 * 1000)) return json(env, 429, { error: "rate_limited" });
-        const { code } = await readJson(req);
+        const { code, env: which } = await readJson(req);
         if (typeof code !== "string" || code.length < 10 || code.length > 1024) return json(env, 400, { error: "invalid_code" });
+        const c = creds(env, which);
+        if (!c.key || !c.secret) return json(env, 503, { error: "not_configured" });
         const r = await tiktok("/oauth/token/", {
           form: {
-            client_key: env.TIKTOK_CLIENT_KEY,
-            client_secret: env.TIKTOK_CLIENT_SECRET,
+            client_key: c.key,
+            client_secret: c.secret,
             code,
             grant_type: "authorization_code",
             redirect_uri: env.REDIRECT_URI,
@@ -118,7 +127,9 @@ export default {
       if (!token) return json(env, 401, { error: "missing_token" });
 
       if (url.pathname === "/api/revoke" && req.method === "POST") {
-        await tiktok("/oauth/revoke/", { form: { client_key: env.TIKTOK_CLIENT_KEY, client_secret: env.TIKTOK_CLIENT_SECRET, token } });
+        const { env: which } = await readJson(req);
+        const c = creds(env, which);
+        if (c.key && c.secret) await tiktok("/oauth/revoke/", { form: { client_key: c.key, client_secret: c.secret, token } });
         return json(env, 200, { ok: true });
       }
 

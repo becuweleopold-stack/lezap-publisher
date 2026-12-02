@@ -218,3 +218,5 @@ input[type=file]::file-selector-button{font:600 .9rem "Inter",sans-serif;color:v
 input[type=file]::file-selector-button:hover{background:rgba(255,255,255,.14)}
 .s-grid>*{min-width:0}
 @media (max-width:560px){.studio{padding:28px 16px 48px}.preview{max-width:260px}.form .block{padding:18px}}
+.connect h1{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+.env-badge{display:inline-block;vertical-align:middle;margin-left:12px;font:600 .75rem/1 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#12071f;background:var(--yellow);padding:6px 10px;border-radius:999px}
